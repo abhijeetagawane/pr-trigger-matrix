@@ -2,7 +2,7 @@
 
 **Will a required check even have a chance to run?** Check possible pull-request and merge-queue scenarios against explicitly declared GitHub Actions workflow triggers before changing branch rules.
 
-[Download the standalone demo](index.html) and open it locally. No build tool, account, server, packages or network access are needed for the downloaded file.
+**[Try the live interactive demo](https://abhijeetagawane.github.io/pr-trigger-matrix/)** · [Download the standalone demo](index.html) and open it locally. No build tool, account, server, packages or network access are needed for the downloaded file.
 
 ![Actual offline demo showing the four synthetic scenarios and selected trigger explanation](docs/demo.png)
 
