@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "workflows": [
+    {
+      "id": ".github/workflows/build.yml",
+      "jobGate": "unconditional-static",
+      "events": {
+        "pull_request": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "src/**",
+            "package.json",
+            "!src/generated/**"
+          ]
+        }
+      }
+    },
+    {
+      "id": ".github/workflows/lint.yml",
+      "jobGate": "unconditional-static",
+      "events": {
+        "pull_request": {},
+        "merge_group": {}
+      }
+    },
+    {
+      "id": ".github/workflows/review.yml",
+      "jobGate": "dynamic-or-unverified",
+      "events": {
+        "pull_request": {},
+        "merge_group": {}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Build",
+      "workflows": [
+        ".github/workflows/build.yml"
+      ]
+    },
+    {
+      "name": "Lint",
+      "workflows": [
+        ".github/workflows/lint.yml"
+      ]
+    },
+    {
+      "name": "Review",
+      "workflows": [
+        ".github/workflows/review.yml"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Code PR → main",
+      "event": "pull_request",
+      "activity": "synchronize",
+      "baseBranch": "main",
+      "changedPaths": [
+        "src/app.js"
+      ],
+      "pathsComplete": true,
+      "commitSkip": false
+    },
+    {
+      "name": "Docs-only PR → main",
+      "event": "pull_request",
+      "activity": "opened",
+      "baseBranch": "main",
+      "changedPaths": [
+        "docs/guide.md"
+      ],
+      "pathsComplete": true,
+      "commitSkip": false
+    },
+    {
+      "name": "Code PR → release",
+      "event": "pull_request",
+      "activity": "opened",
+      "baseBranch": "release/v1",
+      "changedPaths": [
+        "src/app.js"
+      ],
+      "pathsComplete": true,
+      "commitSkip": false
+    },
+    {
+      "name": "Merge queue → main",
+      "event": "merge_group",
+      "activity": "checks_requested",
+      "baseBranch": "main",
+      "changedPaths": null,
+      "pathsComplete": false,
+      "commitSkip": null
+    }
+  ]
+}
